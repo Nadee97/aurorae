@@ -94,11 +94,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 3. Active Nav Link on Scroll Spy (Throttled with requestAnimationFrame for smooth 60/120fps scrolling)
-  const sections = document.querySelectorAll('section[id], header[id]');
+  // 3. Active Nav Link on Scroll Spy (Only if section anchors exist on current page)
+  const sections = document.querySelectorAll('section[id]');
   let scrollTicking = false;
 
   const updateActiveNavLink = () => {
+    if (!sections.length || window.location.pathname.endsWith('contact.html')) return;
     const scrollPosition = window.scrollY + 120;
     sections.forEach(section => {
       const sectionTop = section.offsetTop;
@@ -107,9 +108,11 @@ document.addEventListener('DOMContentLoaded', () => {
       
       if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
         navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${sectionId}`) {
-            link.classList.add('active');
+          if (link.getAttribute('href') && link.getAttribute('href').startsWith('#')) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${sectionId}`) {
+              link.classList.add('active');
+            }
           }
         });
       }
@@ -117,12 +120,14 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollTicking = false;
   };
 
-  window.addEventListener('scroll', () => {
-    if (!scrollTicking) {
-      window.requestAnimationFrame(updateActiveNavLink);
-      scrollTicking = true;
-    }
-  }, { passive: true });
+  if (sections.length > 0 && !window.location.pathname.endsWith('contact.html')) {
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateActiveNavLink);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+  }
 
   // 4. Testimonial Carousel Dots Interaction
   const dots = document.querySelectorAll('.carousel-dots .dot');
@@ -192,7 +197,12 @@ document.addEventListener('DOMContentLoaded', () => {
     '.carousel-dots',
     '.projects-left',
     '.projects-right',
-    '.cta-banner'
+    '.cta-banner',
+    '.contact-hero-title',
+    '.contact-hero-desc',
+    '.contact-info-card',
+    '.contact-form-panel',
+    '.map-card-wrapper'
   ];
 
   const revealElements = document.querySelectorAll(revealSelectors.join(', '));
@@ -219,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 7. Advanced 3D Perspective Tilt & Cursor Spotlight on Cards
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const tiltCards = document.querySelectorAll('.emergency-card, .article-card');
+    const tiltCards = document.querySelectorAll('.emergency-card, .article-card, .contact-info-card');
 
     tiltCards.forEach(card => {
       card.addEventListener('mousemove', (e) => {
@@ -243,4 +253,107 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // 8. Contact Page: Leaflet Map & Contact Form
+  const mapElement = document.getElementById('contactMap');
+  if (mapElement && typeof L !== 'undefined') {
+    // Melbourne restoration headquarters coordinates
+    const officeCoords = [-37.8136, 144.9631];
+    const map = L.map('contactMap', {
+      center: officeCoords,
+      zoom: 14,
+      scrollWheelZoom: false
+    });
+
+    // Truly Free & Public Tiles (No API key required, highly reliable worldwide CDN)
+    // Esri World Topo Map (Light) & Esri World Dark Gray Canvas (Dark)
+    const lightTilesUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+    const darkTilesUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+
+    const getTileUrl = () => {
+      const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      return activeTheme === 'dark' ? darkTilesUrl : lightTilesUrl;
+    };
+
+    let currentTileLayer = L.tileLayer(getTileUrl(), {
+      maxZoom: 18,
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+    }).addTo(map);
+
+    // Custom glowing icon
+    const customIcon = L.divIcon({
+      className: 'custom-leaflet-marker',
+      html: `
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px;">
+          <div style="position: absolute; width: 38px; height: 38px; border-radius: 50%; background: rgba(8, 145, 178, 0.35); animation: pulseBeacon 2s infinite;"></div>
+          <div style="width: 22px; height: 22px; border-radius: 50%; background: #0891b2; border: 3px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;">
+            <div style="width: 6px; height: 6px; border-radius: 50%; background: #ffffff;"></div>
+          </div>
+        </div>
+      `,
+      iconSize: [38, 38],
+      iconAnchor: [19, 19]
+    });
+
+    const marker = L.marker(officeCoords, { icon: customIcon }).addTo(map);
+
+    marker.bindPopup(`
+      <div class="custom-map-popup">
+        <h4>AuroraE Restoration Services</h4>
+        <p>37 Restoration Way, Melbourne VIC 3000<br>24/7 Rapid Response Unit & HQ</p>
+        <p><strong>Hotline:</strong> <a href="tel:+61455142675">+61 455 142 675</a></p>
+        <a href="https://maps.google.com/?q=Melbourne+VIC+3000" target="_blank" rel="noopener noreferrer" class="btn-directions">
+          Get Directions &rarr;
+        </a>
+      </div>
+    `).openPopup();
+
+    // Trigger map invalidation on resize/theme switch for smooth display
+    window.addEventListener('resize', () => map.invalidateSize());
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        setTimeout(() => {
+          if (currentTileLayer) {
+            map.removeLayer(currentTileLayer);
+          }
+          currentTileLayer = L.tileLayer(getTileUrl(), {
+            maxZoom: 18,
+            attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+          }).addTo(map);
+          map.invalidateSize();
+        }, 150);
+      });
+    }
+  }
+
+  // 9. Dedicated Contact Form Handler (Pure PHP Ready)
+  const contactForm = document.getElementById('mainContactForm');
+  const formStatus = document.getElementById('contactFormStatus');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      // If action is configured for PHP (e.g. contact-process.php and exists), standard form submit proceeds.
+      // If action is # or empty, provide client validation and friendly simulated success feedback.
+      const actionAttr = contactForm.getAttribute('action');
+      if (!actionAttr || actionAttr === '#' || actionAttr === '') {
+        e.preventDefault();
+
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'TRANSMITTING REQUEST...';
+
+        setTimeout(() => {
+          if (formStatus) {
+            formStatus.className = 'form-status-msg success';
+            formStatus.textContent = 'Thank you! Your emergency message has been dispatched to our on-call coordinator. We will reach out immediately.';
+          }
+          contactForm.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }, 800);
+      }
+    });
+  }
 });
+

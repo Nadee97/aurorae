@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - AuroraE Restoration Services | 24/7 Rapid Response</title>
+  <meta name="description"
+    content="Contact AuroraE Restoration Services for 24/7 emergency water damage, fire restoration, mold remediation, and disaster recovery across Melbourne.">
+
+  <!-- Favicon / Title Icon -->
+  <link rel="icon" type="image/png" href="images/title.png">
+  <link rel="apple-touch-icon" href="images/title.png">
+
+  <!-- Theme initialization to prevent FOUC -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('aurorae-theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Leaflet CSS for Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Page Load Ambient Accent Bar -->
+  <div class="page-load-bar" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="site-header" id="header">
+    <div class="container header-container">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" aria-label="Aurorae Restoration Services">
+        <img src="images/logo.webp" alt="Aurorae Restoration Services" class="brand-logo-img">
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="index.html#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="index.html#why-us" class="nav-link">Why Us</a></li>
+          <li class="nav-item"><a href="index.html#projects" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="index.html#testimonials" class="nav-link">Testimonials</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+        <div class="mobile-cta-wrapper">
+          <a href="tel:+61455142675" class="btn btn-primary btn-sm">CALL 24/7 HOTLINE</a>
+        </div>
+      </nav>
+
+      <!-- Desktop CTA Button & Mobile Hamburger -->
+      <div class="header-action">
+        <!-- Dark / Light Theme Toggle Switch -->
+        <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false"
+          aria-label="Toggle dark and light mode" title="Toggle theme">
+          <span class="theme-toggle-track">
+            <span class="theme-toggle-icon icon-sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span class="theme-toggle-thumb"></span>
+            <span class="theme-toggle-icon icon-moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="#f59e0b">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <a href="tel:+61455142675" class="btn btn-primary btn-header">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          +61 455 142 675
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu" aria-expanded="false"
+          aria-controls="navMenu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Contact Page Hero -->
+    <section class="contact-page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumbs">
+          <a href="index.html">Home</a>
+          <span class="sep">/</span>
+          <span aria-current="page">Contact Us</span>
+        </nav>
+        <h1 class="contact-hero-title">Get In Touch With Our 24/7 Response Team</h1>
+        <p class="contact-hero-desc">
+          Facing a flood, fire, or mold emergency? Or looking for a tailored restoration estimate? We are here round-the-clock with certified specialists on standby.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Contact Section (Details & Form) -->
+    <section class="contact-main-section">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- Left: Information Cards -->
+          <div class="contact-info-panel">
+            <!-- Location & Office Info -->
+            <div class="contact-info-card">
+              <div class="contact-info-header">
+                <div class="contact-info-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="contact-info-title">Headquarters & Depot</h2>
+                  <p style="font-size: 0.8125rem; color: var(--text-dim);">Central Operations Centre</p>
+                </div>
+              </div>
+              <div class="contact-info-body">
+                <p>37 Restoration Way, Melbourne VIC 3000</p>
+                <p style="margin-top: 0.4rem; font-size: 0.875rem;">Convenient access to all Melbourne metro zones and outer regional hubs.</p>
+              </div>
+            </div>
+
+            <!-- Email & Inquiries -->
+            <div class="contact-info-card">
+              <div class="contact-info-header">
+                <div class="contact-info-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="contact-info-title">Direct Inquiries</h2>
+                  <p style="font-size: 0.8125rem; color: var(--text-dim);">Email correspondence</p>
+                </div>
+              </div>
+              <div class="contact-info-body">
+                <div style="margin-bottom: 0.5rem;">
+                  <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-dim); display: block;">General & Quotes</span>
+                  <a href="mailto:hello@auroraeservices.com.au">hello@auroraeservices.com.au</a>
+                </div>
+                <div>
+                  <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-dim); display: block;">Insurance Claims Liaison</span>
+                  <a href="mailto:claims@auroraeservices.com.au">claims@auroraeservices.com.au</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Operating Hours -->
+            <div class="contact-info-card">
+              <div class="contact-info-header">
+                <div class="contact-info-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="contact-info-title">Hours of Operation</h2>
+                  <p style="font-size: 0.8125rem; color: var(--text-dim);">Office & Inspection Schedules</p>
+                </div>
+              </div>
+              <div class="contact-info-body">
+                <table class="hours-table">
+                  <tbody>
+                    <tr>
+                      <td>Monday - Friday:</td>
+                      <td>7:00 AM - 6:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td>Saturday:</td>
+                      <td>8:00 AM - 2:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td>Sunday:</td>
+                      <td>Emergency Only</td>
+                    </tr>
+                    <tr>
+                      <td style="color: var(--cyan-primary); font-weight: 700;">Emergency Teams:</td>
+                      <td style="color: var(--cyan-primary); font-weight: 700;">24/7 / 365 Days</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Interactive Contact Form (Pure PHP Ready) -->
+          <div class="contact-form-panel">
+            <div class="form-header-group">
+              <span class="subheading-accent">ONLINE CONSULTATION & QUOTES</span>
+              <h2 class="form-header-title">Send Us a Message</h2>
+              <p class="form-header-subtitle">
+                Fill out the details below. Our technical dispatch team reviews incoming requests around the clock and responds within 15 minutes.
+              </p>
+            </div>
+
+            <!-- Contact Form prepared for pure PHP POST processing (e.g. contact-process.php) -->
+            <form id="mainContactForm" class="main-contact-form" method="POST" action="#">
+              
+              <!-- Honeypot anti-spam field (hidden from real users) -->
+              <div style="display: none;" aria-hidden="true">
+                <label for="website_hp">Leave this field blank</label>
+                <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off">
+              </div>
+
+              <!-- Full Name & Email Row -->
+              <div class="form-row-2">
+                <div class="contact-field-group">
+                  <label for="contact_name">Full Name <span class="required-star">*</span></label>
+                  <input type="text" id="contact_name" name="contact_name" class="form-input" placeholder="e.g. Sarah Jenkins" required>
+                </div>
+
+                <div class="contact-field-group">
+                  <label for="contact_email">Email Address <span class="required-star">*</span></label>
+                  <input type="email" id="contact_email" name="contact_email" class="form-input" placeholder="e.g. sarah@example.com" required>
+                </div>
+              </div>
+
+              <!-- Phone & Service Row -->
+              <div class="form-row-2">
+                <div class="contact-field-group">
+                  <label for="contact_phone">Phone Number <span class="required-star">*</span></label>
+                  <input type="tel" id="contact_phone" name="contact_phone" class="form-input" placeholder="e.g. +61 400 000 000" required>
+                </div>
+
+                <div class="contact-field-group">
+                  <label for="contact_service">Service Needed <span class="required-star">*</span></label>
+                  <select id="contact_service" name="contact_service" class="form-select" required>
+                    <option value="" disabled selected>Select restoration service...</option>
+                    <option value="water-damage">Water & Flood Extraction</option>
+                    <option value="fire-smoke">Fire & Smoke Damage Restoration</option>
+                    <option value="mold-remediation">Mold Remediation & Air Testing</option>
+                    <option value="storm-damage">Storm & Cyclone Recovery</option>
+                    <option value="commercial">Commercial Disaster Management</option>
+                    <option value="structural-drying">Structural Dehumidification & Drying</option>
+                    <option value="other">Other Inquiries / Assessment</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div class="contact-field-group">
+                <label for="contact_message">Message <span class="required-star">*</span></label>
+                <textarea id="contact_message" name="contact_message" class="form-textarea" rows="5"
+                  placeholder="How can we help you? Describe your requirements, situation, or request a quote..." required></textarea>
+              </div>
+
+              <div class="form-privacy-note">
+                Your data is strictly confidential and protected. By submitting, you agree to our emergency response dispatch terms.
+              </div>
+
+              <div class="form-submit-wrapper">
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                  SUBMIT MESSAGE &rarr;
+                </button>
+                <div id="contactFormStatus" class="form-status-msg" role="status" aria-live="polite"></div>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaflet Map Section -->
+    <section class="map-section">
+      <div class="container">
+        <div class="map-card-wrapper">
+          <div class="map-header-bar">
+            <div class="map-header-info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                <line x1="8" y1="2" x2="8" y2="18"></line>
+                <line x1="16" y1="6" x2="16" y2="22"></line>
+              </svg>
+              <div>
+                <h3 class="map-header-title">Our Service Territory & Central Operations</h3>
+                <span class="map-header-subtitle">Covering Greater Melbourne, Geelong, Mornington Peninsula & Regional Victoria</span>
+              </div>
+            </div>
+            <div>
+              <a href="https://maps.google.com/?q=Melbourne+VIC+3000" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                Open in Google Maps &nearr;
+              </a>
+            </div>
+          </div>
+          <!-- Leaflet Interactive Map Container -->
+          <div id="contactMap" class="map-container" aria-label="Interactive map showing AuroraE Restoration location"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer (3-Column Layout without Callback Form) -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-columns">
+        <!-- Col 1: Brand & Social -->
+        <div class="footer-col brand-col">
+          <a href="index.html" class="brand-logo footer-logo" aria-label="Aurorae Restoration Services">
+            <img src="images/logo.webp" alt="Aurorae Restoration Services" class="brand-logo-img">
+          </a>
+          <p class="footer-tagline">
+            Trusted restoration experts delivering quality, care and peace of mind across Victoria.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="footer-col links-col">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#why-us">Why Choose Us</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#testimonials">Testimonials</a></li>
+            <li><a href="index.html#blog">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Get In Touch -->
+        <div class="footer-col contact-col">
+          <h4 class="footer-heading">Get In Touch</h4>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <a href="tel:+61455142675">+61 455 142 675</a>
+            </li>
+            <li class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <a href="mailto:hello@auroraeservices.com.au">hello@auroraeservices.com.au</a>
+            </li>
+            <li class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>37 Restoration Way, Melbourne VIC 3000</span>
+            </li>
+            <li class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <div>Mon - Fri: 7:00 AM - 6:00 PM</div>
+                <div>Sat: 8:00 AM - 2:00 PM</div>
+                <div style="color: var(--cyan-primary); font-weight: 600;">24/7 Emergency Dispatch</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 AuroraE Restoration Services. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <span class="separator">&bull;</span>
+          <a href="#">Terms of Service</a>
+          <span class="separator">&bull;</span>
+          <a href="#">Disaster Protocols</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS Library -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+
+</html>
